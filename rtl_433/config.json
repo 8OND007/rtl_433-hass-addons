@@ -14,13 +14,15 @@
     "mqtt_port": 1883,
     "mqtt_user": "",
     "mqtt_password": "",
-    "tasmota_topic": "tele/tasmota_XXXXXX/RESULT"
+    "tasmota_topic": "tele/tasmota_XXXXXX/RESULT",
+    "protocol": 19
   },
   "schema": {
     "mqtt_host": "str",
     "mqtt_port": "int",
     "mqtt_user": "str",
     "mqtt_password": "str",
-    "tasmota_topic": "str"
+    "tasmota_topic": "str",
+    "protocol": "int"
   }
 }
