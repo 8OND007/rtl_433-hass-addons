@@ -9,9 +9,12 @@ PROTOCOL=$(bashio::config "protocol")
 
 OTHER_ARGS=""
 
-echo "Starting rtl_433 with protocol $PROTOCOL"
+echo "Starting rtl_433"
+echo "Configured protocol: [$PROTOCOL]"
+
 rtl_433 \
     -F mqtt://$MQTT_HOST:$MQTT_PORT,user=$MQTT_USER,pass=$MQTT_PASS \
     -F kv \
     -r mqtt/rfraw:$TASMOTA_TOPIC \
+    -R 0 \
     -R "$PROTOCOL"
