@@ -5,9 +5,13 @@ MQTT_PORT=$(bashio::config "mqtt_port")
 MQTT_USER=$(bashio::config "mqtt_user")
 MQTT_PASS=$(bashio::config "mqtt_password")
 TASMOTA_TOPIC=$(bashio::config "tasmota_topic")
+PROTOCOL=$(bashio::config "protocol")
 
 OTHER_ARGS=""
 
-echo "Starting rtl_433"
-rtl_433 -F mqtt://$MQTT_HOST:$MQTT_PORT,user=$MQTT_USER,pass=$MQTT_PASS -F kv -r mqtt/rfraw:$TASMOTA_TOPIC
-
+echo "Starting rtl_433 with protocol $PROTOCOL"
+rtl_433 \
+    -F mqtt://$MQTT_HOST:$MQTT_PORT,user=$MQTT_USER,pass=$MQTT_PASS \
+    -F kv \
+    -r mqtt/rfraw:$TASMOTA_TOPIC \
+    -R "$PROTOCOL"
