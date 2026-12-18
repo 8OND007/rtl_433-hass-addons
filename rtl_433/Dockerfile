@@ -17,8 +17,8 @@ RUN git clone https://github.com/8OND007/rtl_433/
 WORKDIR ./rtl_433
 
 WORKDIR ./build
-RUN cmake ..
-RUN make -j 4
+RUN cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 ..
+RUN make -j4
 
 WORKDIR /build/root
 WORKDIR /build/rtl_433/build
