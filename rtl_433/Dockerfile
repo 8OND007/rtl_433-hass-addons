@@ -13,7 +13,7 @@ RUN apk add --no-cache --virtual .buildDeps \
     git
 
 WORKDIR /build
-RUN git clone https://github.com/DrDeeck/rtl_433/
+RUN git clone https://github.com/8OND007/rtl_433/
 WORKDIR ./rtl_433
 
 WORKDIR ./build
